@@ -1,7 +1,10 @@
 package org.yearup.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.Category;
+import org.yearup.models.Product;
 import org.yearup.repository.CategoryRepository;
 import org.yearup.repository.ProductRepository;
 
@@ -28,23 +31,52 @@ public class CategoryService
     public Category getById(int categoryId)
     {
         // get category by id
-        return null;
+        return categoryRepository.findById(categoryId)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Category not found"
+                        )
+                );
     }
 
-    public Category create(Category category)
+// GET PRODUCTS BY CATEGORY
+
+public List<Product> getProductsByCategory(Integer id) {
+
+    getById(id);
+
+    return productRepository.findByCategoryId(id);
+}
+
+
+public Category create(Category category)
     {
         // create a new category
-        return null;
+        return categoryRepository.save(category);
     }
 
-    public Category update(int categoryId, Category category)
+    public Category update(int categoryId, Category updatedCategory)
     {
+        Category existingCategory =
+                getById(categoryId);
+
+        existingCategory.setName(
+                updatedCategory.getName()
+        );
+
+        existingCategory.setDescription(
+                updatedCategory.getDescription()
+        );
+
         // update category and return the updated category
-        return null;
+        return categoryRepository.save(existingCategory);
     }
 
     public void delete(int categoryId)
     {
+        Category category = getById(categoryId);
+        categoryRepository.delete(category);
         // delete category
     }
 }
