@@ -3,6 +3,7 @@ package org.yearup.service;
 import org.springframework.stereotype.Service;
 import org.yearup.models.Category;
 import org.yearup.repository.CategoryRepository;
+import org.yearup.repository.ProductRepository;
 
 import java.util.List;
 
@@ -10,16 +11,18 @@ import java.util.List;
 public class CategoryService
 {
     private final CategoryRepository categoryRepository;
+    private final ProductRepository productRepository;
 
-    public CategoryService(CategoryRepository categoryRepository)
+    public CategoryService(CategoryRepository categoryRepository, ProductRepository productRepository)
     {
         this.categoryRepository = categoryRepository;
+        this.productRepository = productRepository;
     }
 
     public List<Category> getAllCategories()
     {
         // get all categories
-        return null;
+        return categoryRepository.findAll();
     }
 
     public Category getById(int categoryId)
